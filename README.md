@@ -16,7 +16,9 @@ A GTA VI-inspired sunset theme for Spotify, built with Spicetify. Midnight purpl
 
 ## Preview
 
-*A Windows screenshot of the working theme has been prepared for this section; the full-resolution image is pending upload.*
+![Actual Spotify desktop screenshot showing the installed GTA VI theme, with sunset gradients, dark purple panels and peach lyrics](assets/spotify-preview.webp)
+
+*Actual screenshot supplied by the theme creator, showing the theme running on Spotify for Windows. The artist page, album art and lyrics are Spotify content, not assets installed by the theme.*
 
 ## Features
 
