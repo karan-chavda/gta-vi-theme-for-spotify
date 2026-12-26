@@ -1,0 +1,115 @@
+/* GTA VI Theme for Spotify — original CSS-only theme inspired by the supplied logo.
+   No JS, external assets, layout changes, or forced card-play button backgrounds. */
+:root {
+  --vc-night: #0c0913;
+  --vc-panel: #100c17;
+  --vc-card: #1c1426;
+  --vc-edge: #382b49;
+  --vc-blue: #5474d5;
+  --vc-purple: #9363d4;
+  --vc-pink: #f65aae;
+  --vc-peach: #ff936e;
+  --vc-gold: #ffc36b;
+  --vc-text: #f8edf9;
+  --vc-muted: #b9a9c6;
+  --vc-sunset: linear-gradient(100deg,#5474d5 0%,#9363d4 28%,#f65aae 58%,#ff936e 82%,#ffc36b 100%);
+  --vc-dusk: linear-gradient(165deg,#201731 0%,#1c1125 35%,#100c17 82%);
+}
+/* Only regular dark theme tokens. Do not override base/highlight on accent
+   buttons or their inner spans; native contrast and hover states must survive. */
+.encore-dark-theme {
+  --background-base: #100c17;
+  --background-highlight: #251a32;
+  --background-press: #0c0913;
+  --background-elevated-base: #1c1426;
+  --background-elevated-highlight: #33213f;
+  --background-elevated-press: #100c17;
+  --background-tinted-base: #251a32;
+  --background-tinted-highlight: #382b49;
+  --text-base: #f8edf9;
+  --text-subdued: #b9a9c6;
+  --text-bright-accent: #f65aae;
+  --essential-bright-accent: #f65aae;
+  --essential-base: #f8edf9;
+  --essential-subdued: #b9a9c6;
+  --decorative-subdued: #382b49;
+}
+/* Keep native Spotify layout and all interactive hit targets. */
+body, .Root, .Root__top-container, .Root__globalNav {
+  background-color: var(--vc-night);
+}
+.Root__nav-bar, .Root__right-sidebar,
+.main-yourLibraryX-library, .main-yourLibraryX-libraryRootlist,
+.main-nowPlayingView-nowPlayingView, [data-testid="now-playing-view"] {
+  background-color: var(--vc-panel);
+}
+.Root__main-view, .main-view-container {
+  background-color: var(--vc-panel);
+}
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar {
+  box-shadow: inset 0 0 0 1px #9363d41c;
+}
+/* Home-only sunset tint: does not paint over album/playlist artwork. */
+.main-home-homeHeader {
+  background: linear-gradient(135deg,#32254d 0%,#311b3c 42%,#1c1125 73%,#100c17 100%) !important;
+}
+.main-topBar-searchBar, input[data-testid="search-input"] {
+  box-shadow: inset 0 0 0 1px #9363d433;
+}
+.main-topBar-searchBar:focus-within, input[data-testid="search-input"]:focus {
+  box-shadow: inset 0 0 0 1px var(--vc-purple);
+}
+/* The playback strip is the strongest accent. No changes to card buttons. */
+.Root__now-playing-bar, .main-nowPlayingBar-container,
+.main-nowPlayingBar-nowPlayingBar {
+  background-color: var(--vc-night);
+}
+.Root__now-playing-bar {
+  border-top: 1px solid transparent;
+  border-image: var(--vc-sunset) 1;
+}
+/* Target the fill only, never the progress bar wrapper or its thumb. */
+.Root__now-playing-bar .x-progressBar-fillColor,
+[data-testid="playback-progressbar"] [class*="fillColor"] {
+  background: var(--vc-sunset) !important;
+}
+/* Only the permanent transport play/pause button; not home-card controls. */
+.Root__now-playing-bar button[data-testid="control-button-playpause"],
+.Root__now-playing-bar .main-playPauseButton-button {
+  background: var(--vc-sunset) !important;
+  color: #140c1c !important;
+}
+.Root__now-playing-bar button[data-testid="control-button-playpause"] svg,
+.Root__now-playing-bar .main-playPauseButton-button svg {
+  color: #140c1c !important;
+  fill: currentColor !important;
+}
+/* Use semantic active controls; preserve native opacity and button visibility. */
+.main-trackList-active, .main-trackList-playingIcon,
+.main-addButton-active,
+button[data-testid="control-button-shuffle"][aria-checked="true"],
+button[data-testid="control-button-repeat"][aria-checked="true"] {
+  color: var(--vc-pink);
+}
+/* Lyrics: dark plum and sunset accents; static values, no extraction API. */
+.lyrics-lyrics-background, .lyrics-lyricsContainer-LyricsBackground,
+.lyrics-lyrics-container, .lyrics-lyricsContainer-LyricsContainer,
+[data-testid="lyrics-container"], [data-testid="lyrics-page"] {
+  background-color: var(--vc-panel) !important;
+  background-image: var(--vc-dusk) !important;
+}
+[style*="--lyrics-color-background"],
+.lyrics-lyricsContainer-LyricsContainer,
+[data-testid="lyrics-container"], [data-testid="lyrics-page"] {
+  --lyrics-color-background: #201329 !important;
+  --lyrics-color-active: #ffac86 !important;
+  --lyrics-color-inactive: #b9a9c6 !important;
+  --lyrics-color-passed: #a28fae !important;
+}
+/* Only active lyrics are accented: no generic color override on every line. */
+.lyrics-lyricsContent-active, .lyrics-lyricsContent-active .lyrics-lyricsContent-text {
+  color: var(--vc-peach) !important;
+}
+::selection { background: var(--vc-pink); color: var(--vc-night); }
+/* Deliberately absent: global play-button/inner-span selectors, forced
+   opacity/visibility/display, layout sizing, and image filters. */
