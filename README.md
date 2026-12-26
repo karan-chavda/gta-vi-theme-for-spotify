@@ -9,6 +9,8 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/Code-MIT-FF936E?style=for-the-badge" /></a>
   <img alt="Version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-5474D5?style=for-the-badge" />
 
+  <p><a href="https://github.com/karan-chavda/gta-vi-theme-for-spotify/archive/refs/heads/main.zip"><img alt="Download theme ZIP" src="https://img.shields.io/badge/DOWNLOAD%20THEME-ZIP-FF5AAE?style=for-the-badge&logo=github&logoColor=white&labelColor=24143B" /></a></p>
+
   <p><a href="#first-time-setup-on-windows">Install</a> · <a href="#preview">Preview</a> · <a href="#palette">Palette</a> · <a href="#updating-and-troubleshooting">Troubleshooting</a></p>
 </div>
 
@@ -69,7 +71,7 @@ If you already have a working Spicetify installation, skip this initial backup s
 
 ### 3. Download the theme
 
-On this GitHub repository, select **Code → Download ZIP**, then extract it. Open the extracted repository folder in File Explorer. It should contain `README.md` and a folder called `ViceCityVI` with both `color.ini` and `user.css` inside it.
+**[Download the theme ZIP directly](https://github.com/karan-chavda/gta-vi-theme-for-spotify/archive/refs/heads/main.zip)**, then extract it. This downloads the latest version of the theme and its setup guide (not a standalone installer). You can also use GitHub’s **Code → Download ZIP** option. Open the extracted repository folder in File Explorer. It should contain `README.md` and a folder called `ViceCityVI` with both `color.ini` and `user.css` inside it.
 
 Open PowerShell in that repository folder (type `powershell` in File Explorer's address bar and press Enter), then run:
 
